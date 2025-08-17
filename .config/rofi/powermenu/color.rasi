@@ -1,0 +1,8 @@
+* {
+    background:     #2a3b44FF; /* Dark, deep blue-green base (g6-bg), evokes a night sky */
+    background-alt: #3C474DFF; /* Slightly lighter background (g6-bg), for subtle contrast */
+    foreground:     #c4d7dbFF; /* Soft, light icy blue for text (g6-text), to ensure readability */
+    selected:       #6dbd83FF; /* Aurora green (g6-hover), highlights for selection/hover */
+    active:         #9c7cc8FF; /* Soft purple (g6-focus), provides focus emphasis */
+    urgent:         #d74e4eFF; /* Alert red (g6-alert), for urgent or important elements */
+}

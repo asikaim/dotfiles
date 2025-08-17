@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <!-- Lock Action -->
+    <child>
+      <object class="GtkMenuItem" id="lock">
+        <property name="label">󰍁 Lock</property>
+        <signal name="activate" handler="on_lock_activate" swapped="yes"/>
+      </object>
+    </child>
+
+    <!-- Leave Action -->
+    <child>
+      <object class="GtkMenuItem" id="exit">
+        <property name="label">󰗼 Exit</property>
+        <signal name="activate" handler="on_exit_activate" swapped="yes"/>
+      </object>
+    </child>
+
+    <!-- Renew Action -->
+    <child>
+      <object class="GtkMenuItem" id="reload">
+        <property name="label"> Reload</property>
+        <signal name="activate" handler="on_renew_activate" swapped="yes"/>
+      </object>
+    </child>
+
+    <child>
+      <object class="GtkSeparatorMenuItem" id="delimiter1"/>
+    </child>
+
+    <!-- Sleep Action -->
+    <child>
+      <object class="GtkMenuItem" id="sleep">
+        <property name="label"> Sleep</property>
+        <signal name="activate" handler="on_sleep_activate" swapped="yes"/>
+      </object>
+    </child>
+
+    <!-- Hibernate Action -->
+    <child>
+      <object class="GtkMenuItem" id="hibernate">
+        <property name="label"> Hibernate</property>
+        <signal name="activate" handler="on_hibernate_activate" swapped="yes"/>
+      </object>
+    </child>
+
+    <child>
+      <object class="GtkSeparatorMenuItem" id="delimiter2"/>
+    </child>
+
+    <!-- Reboot Action -->
+    <child>
+      <object class="GtkMenuItem" id="reboot">
+        <property name="label">󰜉 Reboot</property>
+        <signal name="activate" handler="on_reboot_activate" swapped="yes"/>
+      </object>
+    </child>
+    <!-- Shutdown Action -->
+    <child>
+      <object class="GtkMenuItem" id="shutdown">
+        <property name="label"> Shutdown</property>
+        <signal name="activate" handler="on_shutdown_activate" swapped="yes"/>
+      </object>
+    </child>
+  </object>
+</interface>

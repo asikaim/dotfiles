@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# Get the VPN status
+STATUS=$(mullvad status | head -n 1 | awk '{print $1}')
+
+# Check if the VPN is connected
+if [ "$STATUS" == "Connected" ]; then
+    # Disconnect if currently connected
+    mullvad disconnect
+else
+    # Connect if currently disconnected
+    mullvad connect
+fi

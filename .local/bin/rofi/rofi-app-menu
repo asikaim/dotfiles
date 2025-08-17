@@ -1,0 +1,15 @@
+#!/bin/bash
+# Rofi Configs
+roficonfig="$HOME/.config/rofi/config.rasi"
+# rofitheme="$HOME/.config/rofi/themes/squared-everforest.rasi"
+# Base directory containing your shortcuts
+BASE_DIR="$HOME/.local/bin/rofi/dmenu-shortcuts"
+
+ # List all scripts in the selected category
+scripts=$(ls "$BASE_DIR/" | rofi -config $roficonfig -dmenu -i )
+
+# If a script was selected, run it
+if [ -n "$scripts" ]; then
+	# Run the selected script
+	"$BASE_DIR/$scripts" &
+fi

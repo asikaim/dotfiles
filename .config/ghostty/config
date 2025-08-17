@@ -1,0 +1,4 @@
+font-family="hack"
+theme="${HOME}/.config/ghostty/themes/fell-winter"
+background-opacity=0.8
+background-blur-radius=20

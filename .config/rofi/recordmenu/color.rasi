@@ -1,0 +1,8 @@
+* {
+    background:     #1d252fFF; /* Deep blue-black, resembling a winter night sky (g1-bg) */
+    background-alt: #2a3b44FF; /* Slightly lighter blue-black, a bit more approachable */
+    foreground:     #b3c7d6FF; /* Light grayish blue for text (g1-text), ensuring readability */
+    selected:       #e5d49aFF; /* Warm golden amber (g1-hover), used for selection/hover effect */
+    active:         #a2b287FF; /* Muted green (g1-focus), for focus emphasis */
+    urgent:         #d74e4eFF; /* Alert red (g1-alert), stands out for urgent actions */
+}

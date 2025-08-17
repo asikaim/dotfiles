@@ -1,0 +1,263 @@
+{
+    "layer": "top",
+    "position": "top",
+    "mod": "dock",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "reload-style-on-change": true,
+    "height": 30,
+    "modules-left": ["custom/appmenu","hyprland/workspaces","hyprland/window"],
+    "modules-center": [],
+    "modules-right": ["pulseaudio","backlight","privacy","idle_inhibitor", "cpu", "memory", "temperature","network","custom/vpn","custom/updates","tray","bluetooth","upower","custom/weather","clock","custom/power"],
+    // Modules configuration
+     "custom/appmenu": {
+         "format": "",
+	 "on-click": "~/.local/bin/rofi/app-menu.sh",
+   	 "tooltip": false,
+     },
+     "hyprland/workspaces": {
+         "disable-scroll": true,
+         "on-click": "activate",
+         // "all-outputs": false,
+         // "format": "{name}: {icon}",
+         "format": "{icon}",
+         "on-scroll-up": "hyprctl dispatch split-workspace m-1 > /dev/null",
+         "on-scroll-down": "hyprctl dispatch split-workspace m+1 > /dev/null",
+         "format-icons": {
+             "1": "1",
+             "2": "2",
+             "3": "3",
+             "4": "4",
+             "5": "5",
+	     "6": "6",
+	     "7": "7",
+	     "8": "8",
+	     "9": "9",
+	     "10": "0",
+             "11": "1",
+             "12": "2",
+             "13": "3",
+             "14": "4",
+             "15": "5",
+	     "16": "6",
+	     "17": "7",
+	     "18": "8",
+	     "19": "9",
+	     "20": "0",
+             "21": "1",
+             "22": "2",
+             "23": "3",
+             "24": "4",
+             "25": "5",
+	     "26": "6",
+	     "27": "7",
+	     "28": "8",
+	     "29": "9",
+	     "30": "0",
+             "31": "1",
+             "32": "2",
+             "33": "3",
+             "34": "4",
+             "35": "5",
+	     "36": "6",
+	     "37": "7",
+	     "38": "8",
+	     "39": "9",
+	     "40": "0",
+             "41": "1",
+             "42": "2",
+             "43": "3",
+             "44": "4",
+             "45": "5",
+	     "46": "6",
+	     "47": "7",
+	     "48": "8",
+	     "49": "9",
+	     "50": "0",
+         },
+         "all-outputs": false,
+     },
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 2
+    },
+    "clock": {
+        // "timezone": "Finland/Helsinki",
+        "tooltip-format": "<tt><big>{calendar}</big></tt>",
+        "format": "{:%d.%m.%Y %H:%M}",
+	"on-click": "exec ghostty -e calcurse"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false,
+	"on-click": "exec ghostty -e htop"
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+   "bluetooth": {
+      "controller": "hci0",  // Change this to the controller alias if you have multiple controllers
+      "format": " {status}",  // Use Bluetooth icon and status
+      "format-disabled": "󰂲",  // Show this if Bluetooth is disabled
+      "format-off": "󰂲",  // Show this if Bluetooth is off
+      "format-on": "",  // Show this when Bluetooth is on with no devices connected
+      "format-connected": "󰂱 {device_alias}",  // Show device alias if at least one device is connected
+      "rotate": 0,  // No rotation of the text
+      "align": 0.5,  // Center the text
+      "on-click": "bluetoothctl power on",  // Open bluetoothctl when clicked
+      "on-click-middle": "ghostty -e bluetui",  // Open bluetui manager on middle-click
+      "on-click-right": "bluetoothctl power off",  // Turn off Bluetooth on right-click
+      "on-scroll-up": "bluetoothctl scan on",  // Start scanning on scroll up
+      "on-scroll-down": "bluetoothctl scan off",  // Stop scanning on scroll down
+      "smooth-scrolling-threshold": 1.0,  // Set the smooth scrolling threshold
+      "tooltip": true,  // Enable tooltip on hover
+      "tooltip-format": "Controller: {controller_alias}\nStatus: {status}\nConnections: {num_connections}",  // Display controller details in the tooltip
+      "tooltip-format-disabled": "Controller: {controller_alias}\nStatus: Disabled",  // Tooltip when controller is disabled
+      "tooltip-format-off": "Controller: {controller_alias}\nStatus: Off",  // Tooltip when controller is off
+      "tooltip-format-on": "Controller: {controller_alias}\nStatus: On\nNo devices connected",  // Tooltip when controller is on with no devices connected
+      "tooltip-format-connected": "Controller: {controller_alias}\nStatus: Connected\nDevice: {device_alias}",  // Tooltip when a device is connected
+      "tooltip-format-enumerate-connected": "{device_alias} ({device_address})\nStatus: {status}"  // Tooltip showing connected devices
+   },
+   "upower": {
+      "format": "{percentage}",
+      "hide-if-empty": false,
+      "tooltip": true,
+      "icon-size": 12,
+      "show-icon": true
+   },
+    "backlight": {
+         "device": "amdgpu_bl1",
+         "format": "{percent}% {icon}",
+         "format-icons": ["", "", "", "", "", "", "", "", ""],
+         "on-click": "brightnessctl s 50%",
+         "on-click-middle": "brightnessctl s 100%",
+         "on-click-right": "brightnessctl s 0%",
+         "on-scroll-up": "brightnessctl s +10%",
+         "on-scroll-down": "brightnessctl s -10%",
+         "smooth-scrolling-threshold": 1.0,
+         "reverse-scrolling": false,
+         "reverse-mouse-scrolling": false,
+         "scroll-step": 1.0,
+         "tooltip": true,
+         "tooltip-format": "{percent}%"
+    },
+    "network": {
+        "interface": "wlp1s0", // (Optional) To force the use of this interface
+        "format-wifi": "{essid} ",
+        "format-ethernet": "{bandwidthDownBytes}  {bandwidthUpBytes} ",
+        "tooltip-format": "{ifname} via {gwaddr} \n{ipaddr}/{cidr}",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+	"on-click-right": "exec ghostty -e nmtui"
+    },
+    "pulseaudio": {
+        // "scroll-step": 10, // %, can be a float
+        "format": "{volume}%{icon} {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "privacy": {
+       "icon-spacing": 4,
+       "icon-size": 18,
+       "transition-duration": 250,
+       "modules": [
+	   {
+	      "type": "screenshare",
+	      "tooltip": true,
+	      "tooltip-icon-size": 24
+	   },
+	   {
+	      "type": "audio-in",
+	      "tooltip": true,
+	      "tooltip-icon-size": 24
+	   },
+	]
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{} {icon}",
+        "format-icons": {
+            "notification": "<span foreground='red'><sup></sup></span> ",
+            "none": "",
+            "dnd-notification": "<span foreground='red'><sup></sup></span> ",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='red'><sup></sup></span> ",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span> ",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "sleep 0.1 && swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/updates": {
+        "format": "{} {icon}",
+        "return-type": "json",
+        "format-icons": {
+            "has-updates": "󱍷",
+            "updated": "󰂪"
+        },
+        "exec-if": "which waybar-module-pacman-updates",
+        "exec": "waybar-module-pacman-updates --no-zero-output --interval-seconds 5 --network-interval-seconds 300 --tooltip-align-columns 'hack'",
+	"on-click": "ghostty -e 'yay -Syu'",
+    },
+   "custom/power": {
+        "format" : "   ",
+	"on-click": "~/.local/bin/rofi/powermenu.sh",
+   	"tooltip": false,
+   },
+    "custom/vpn": {
+       "interval": 5,
+       "tooltip": true,
+       "tooltip-format": "VPN",
+       "format": "  ",
+       "return-type": "json",
+       "exec": "nmcli con show --active | grep -q 'mullvad' && echo '{\"alt\": \"connected\", \"class\": \"connected\"}' || echo '{\"alt\": \"disconnected\", \"class\": \"disconnected\"}'",
+       "on-click": "$HOME/.local/bin/waybar/vpntoggle"
+    },
+    "custom/weather": {
+       "format": " {}°C",
+       "tooltip": true,
+       "interval": 3600,
+       "exec": "wttrbar --location Oulu --date-format '%d.%m.%Y' --hide-conditions --nerd",
+       "on-click": "wttrbar --location Oulu --date-format '%d.%m.%Y' --hide-conditions --nerd",
+       "return-type": "json"
+    },
+}
