@@ -1,0 +1,59 @@
+# Everforest Dark theme for neomutt
+# Based on https://github.com/sainnhe/everforest
+
+# Basic colors
+color normal        default         default
+color attachment    color214        default    # yellow
+color hdrdefault    color108        default    # aqua
+color indicator     color235        color142   # dark bg, green fg
+color markers       color167        default    # red
+color quoted        color142        default    # green
+color quoted1       color108        default    # aqua  
+color quoted2       color175        default    # purple
+color quoted3       color214        default    # yellow
+color quoted4       color109        default    # blue
+color signature     color245        default    # grey
+color status        color223        color237   # fg on darker bg
+color tilde         color243        default    # grey
+color tree          color142        default    # green
+
+# Message headers
+color header        color214        default    "^(From)"
+color header        color142        default    "^(Subject)"
+color header        color108        default    "^(Date)"
+color header        color175        default    "^(To|Cc|Bcc)"
+
+# Message body highlighting
+color body          color167        default    "[\-\.+_a-zA-Z0-9]+@[\-\.a-zA-Z0-9]+"               # email addresses
+color body          color142        default    "(https?|ftp)://[\-\.,/%~_:?&=\#a-zA-Z0-9]+"        # URLs
+color body          color214        default    "\\*[^*]+\\*"                                        # *bold*
+color body          color108        default    "_[^_]+_"                                            # _underline_
+
+# Index view
+color index         color223        default    "~A"                        # all messages
+color index         color142        default    "~N"                        # new messages
+color index         color167        default    "~F"                        # flagged messages
+color index         color214        default    "~T"                        # tagged messages
+color index         color245        default    "~D"                        # deleted messages
+
+# Sidebar (if enabled)
+color sidebar_new         color142    default
+color sidebar_ordinary    color223    default
+color sidebar_flagged     color167    default
+color sidebar_spoolfile   color214    default
+
+# Search highlighting
+color search        color235        color214   # dark bg, yellow fg
+
+# Progress bar
+color progress      color235        color142   # dark bg, green fg
+
+# Error messages
+color error         color167        default    # red
+
+# Message composition
+color compose header      color108    default    # aqua
+color compose security_encrypt color142 default  # green
+color compose security_sign    color214 default  # yellow
+color compose security_both    color175 default  # purple
+color compose security_none    color167 default  # red
